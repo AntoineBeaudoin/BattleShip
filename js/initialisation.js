@@ -12,30 +12,38 @@ const valueursGrille = {
 }
 
 function initialiserGrid(){
-    let grid = document.getElementById('Grid');
-    for(let i = 0; i < 11; i++){
-        let rangee = document.createElement('section');
-        rangee.classList.add('row');
-        for(let j = 0; j < 11; j++){
-            let caree = document.createElement('div');
-            caree.classList.add('col');
-
-            if (i === 0){
-                caree.textContent = valueursGrille[j];
-            }
-            else{
-
-                if (j === 0){
-                    caree.textContent = i;
+    for(let nbGrid = 0; nbGrid < 2; nbGrid++){
+        let grid;
+        if(nbGrid === 0){
+            grid = document.getElementById('GuessGrid');
+        }
+        else{
+            grid = document.getElementById('Grid');
+        }
+        for(let i = 0; i < 11; i++){
+            let rangee = document.createElement('section');
+            rangee.classList.add('row');
+            for(let j = 0; j < 11; j++){
+                let caree = document.createElement('div');
+                caree.classList.add('col');
+                caree.classList.add('caree');
+                if (i === 0){
+                    caree.textContent = valueursGrille[j];
                 }
                 else{
-                    caree.dataset.coords = i + "," + valueursGrille[j];
-                    caree.dataset.hasShip = false;
+    
+                    if (j === 0){
+                        caree.textContent = i;
+                    }
+                    else{
+                        caree.dataset.coords = i + "," + valueursGrille[j];
+                        caree.dataset.hasShip = false;
+                    }
                 }
+                rangee.appendChild(caree);
             }
-            rangee.appendChild(caree);
+            grid.appendChild(rangee);
         }
-        grid.appendChild(rangee);
     }
 }
 
