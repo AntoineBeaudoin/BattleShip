@@ -5,13 +5,36 @@
 .caree{
     min-width: 20px;
     min-height: 20px;
+    max-width: auto;
+    max-height: auto;
     border: black 1px solid;
     aspect-ratio: 1/1;
 }
 
 .Grid{
     aspect-ratio: 1/1;
-    display: inline-block;
     margin: 20px;
-    width: 45%;
+}
+
+.row{
+    display: flex;
+}
+
+.jeu{
+    display: flex;
+    justify-content: space-between;
+    div{
+        width: 45%;
+    }
+    h2{
+        margin: 0 0 0 20px;
+    }
+}
+
+.bateau{
+    background-color: gray;
+}
+
+.toucher{
+    background-color: red;
 }
