@@ -15,10 +15,10 @@ function initialiserGrid(){
     for(let nbGrid = 0; nbGrid < 2; nbGrid++){
         let grid;
         if(nbGrid === 0){
-            grid = document.getElementById('GuessGrid');
+            grid = document.getElementById('Grid');
         }
         else{
-            grid = document.getElementById('Grid');
+            grid = document.getElementById('GuessGrid');
         }
         for(let i = 0; i < 11; i++){
             let rangee = document.createElement('section');
@@ -27,6 +27,7 @@ function initialiserGrid(){
                 let caree = document.createElement('div');
                 caree.classList.add('col');
                 caree.classList.add('caree');
+                caree.addEventListener('click', gererClick);
                 if (i === 0){
                     caree.textContent = valueursGrille[j];
                 }
@@ -45,6 +46,21 @@ function initialiserGrid(){
             grid.appendChild(rangee);
         }
     }
+}
+
+async function ajoutBateau(careeSelectionne){
+    console.log('click');
+    let hasShip = careeSelectionne.dataset.hasShip;
+    if (hasShip){
+        careeSelectionne.hasShip = true;
+        careeSelectionne.classList.add('bateau');
+    }
+}
+
+async function gererClick(e){
+    let careeSelectionne = e.currentTarget;
+
+    ajoutBateau(careeSelectionne);
 }
 
 function initialisation()
